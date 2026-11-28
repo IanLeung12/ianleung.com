@@ -1,8 +1,9 @@
 // Hover-word image popover for the about section.
 //
 // Mark a word in the HTML like:
-//   <span class="reveal" data-img="/images/cider.jpg" data-caption="Cider, 2024">Cider</span>
+//   <span class="reveal" data-img="/images/cider.jpg" data-alt="An orange cat" data-caption="Cider, 2024">Cider</span>
 // data-img is required; data-caption is optional (omit -> image only).
+// data-alt describes the image for screen readers (falls back to the caption).
 //
 // Desktop (hover + fine pointer): popover follows the cursor; click to pin it.
 // Touch: tap a word to pin it; tap it again or tap elsewhere to dismiss.
@@ -43,7 +44,7 @@ function init(): void {
     const cap = word.dataset.caption ?? '';
     caption.textContent = cap;
     caption.style.display = cap ? '' : 'none';
-    img.alt = cap || 'preview image';
+    img.alt = word.dataset.alt || cap || 'preview image';
   }
 
   // Swap the popover's image+caption. The new image is decoded off-DOM; while

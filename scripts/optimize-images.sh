@@ -30,6 +30,21 @@ if command -v sips >/dev/null 2>&1; then BACKEND=sips
 elif [ -x "$FFMPEG" ]; then BACKEND=ffmpeg
 else echo "Need macOS sips or node_modules/ffmpeg-static (run npm install)." >&2; exit 1; fi
 
+# sips copies EXIF (including GPS location) into its output, so on the sips path
+# we strip metadata afterwards with exiftool. Without it, warn loudly: published
+# photos would reveal where they were taken.
+if [ "$BACKEND" = sips ] && ! command -v exiftool >/dev/null 2>&1; then
+  echo "WARNING: exiftool not found; photo metadata (incl. GPS location) will NOT be stripped." >&2
+  echo "         Install it with: brew install exiftool" >&2
+fi
+
+# Remove all metadata (EXIF/GPS/XMP/IPTC) from an output file in place.
+strip_metadata() {
+  if command -v exiftool >/dev/null 2>&1; then
+    exiftool -q -all= -tagsfromfile @ -Orientation -ColorSpaceTags -overwrite_original "$1" >/dev/null
+  fi
+}
+
 # ffmpeg scale filter: cap the longest side at $1, keep aspect, even dimensions.
 ff_scale() { echo "scale='if(gt(iw,ih),$1,-2)':'if(gt(iw,ih),-2,$1)'"; }
 
@@ -52,6 +67,7 @@ optimize_jpeg() {
   [ -f "$ORIG/$name" ] || cp "$OUT/$name" "$ORIG/$name"
   if [ "$BACKEND" = sips ]; then
     sips -Z "$max" -s format jpeg -s formatOptions "$quality" "$ORIG/$name" --out "$OUT/$name" >/dev/null
+    strip_metadata "$OUT/$name"
   else
     # ffmpeg mjpeg quality is 2 (best) .. 31; ~4 lands near JPEG q72-80. -map_metadata -1 strips EXIF.
     "$FFMPEG" -y -loglevel error -i "$ORIG/$name" -vf "$(ff_scale "$max")" -map_metadata -1 -q:v 4 "$OUT/$name"
@@ -65,11 +81,11 @@ optimize_webp() {
   local base="${name%.*}"
   [ -f "$ORIG/$name" ] || cp "$OUT/$name" "$ORIG/$name"
   if [ "$BACKEND" = ffmpeg ]; then
-    "$FFMPEG" -y -loglevel error -i "$ORIG/$name" -vf "$(ff_scale "$max")" -c:v libwebp -quality "$quality" "$OUT/$base.webp"
+    "$FFMPEG" -y -loglevel error -i "$ORIG/$name" -vf "$(ff_scale "$max")" -map_metadata -1 -c:v libwebp -quality "$quality" "$OUT/$base.webp"
   else
     # sips can't write WebP; fall back to cwebp if installed (brew install webp).
     command -v cwebp >/dev/null || { echo "cwebp missing; skipping $name (brew install webp)" >&2; return; }
-    cwebp -quiet -resize "$max" 0 -q "$quality" "$ORIG/$name" -o "$OUT/$base.webp"
+    cwebp -quiet -metadata none -resize "$max" 0 -q "$quality" "$ORIG/$name" -o "$OUT/$base.webp"
   fi
 }
 
@@ -89,13 +105,14 @@ optimize_png() {
     # Downscaling cuts decoded bitmap memory; a small file-size bump from sips's
     # PNG encoder is an acceptable trade for that memory win.
     sips -Z "$max" -s format png "$ORIG/$name" --out "$OUT/$name" >/dev/null
+    strip_metadata "$OUT/$name"
   else
-    "$FFMPEG" -y -loglevel error -i "$ORIG/$name" -vf "$(ff_scale "$max")" "$OUT/$name"
+    "$FFMPEG" -y -loglevel error -i "$ORIG/$name" -vf "$(ff_scale "$max")" -map_metadata -1 "$OUT/$name"
   fi
 }
 
 # About page (priority — the memory concern)
-for f in bermuda roblox sunnybrook nmixx cider mlb geline; do
+for f in bermuda roblox sunnybrook nmixx cider mlb geline icdc; do
   optimize_jpeg "$f.jpg" "$ABOUT_MAX" "$ABOUT_Q"
 done
 for f in cxc hogsmeade; do   # straight-off-the-camera 6000x4000 JPGs
@@ -103,7 +120,7 @@ for f in cxc hogsmeade; do   # straight-off-the-camera 6000x4000 JPGs
 done
 optimize_png cfm.png "$ABOUT_MAX"   # diagram/logo: keep PNG to avoid JPEG ringing on text
 # Screenshots saved as PNG with no transparency -> WebP (index.html references .webp)
-for f in balatro trumpet; do
+for f in balatro trumpet htn; do
   optimize_webp "$f.png" "$ABOUT_MAX" 78
 done
 

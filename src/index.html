@@ -3,8 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ian Leung — computer science and finance student at the University of Waterloo." />
+    <meta name="description" content="Ian Leung — CS + finance student at the University of Waterloo. Former Roblox software engineering intern, Hack the North winner, and ICDC world finalist." />
     <title>Ian Leung</title>
+    <link rel="canonical" href="https://ianleung.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ianleung.com/" />
+    <meta property="og:site_name" content="Ian Leung" />
+    <meta property="og:title" content="Ian Leung" />
+    <meta property="og:description" content="CS + finance student at the University of Waterloo. Former Roblox software engineering intern, Hack the North winner, and ICDC world finalist." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Ian Leung" />
+    <meta name="twitter:description" content="CS + finance student at the University of Waterloo. Former Roblox software engineering intern, Hack the North winner, and ICDC world finalist." />
     <link rel="icon" href="/logo/Ianlogo.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +25,7 @@
       (function () {
         try {
           var s = localStorage.getItem("theme");
-          var t = s || "light";
+          var t = s || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
           document.documentElement.dataset.theme = t;
         } catch (e) {
           document.documentElement.dataset.theme = "light";
@@ -51,36 +60,40 @@
 
         <div class="content">
           <ul>
-            <li>Studying cs + finance + stats at the <img class="org-logo" src="/images/logos/uwaterloo.png" alt="" />University of Waterloo
+            <li>Studying cs + finance + stats at the <img class="org-logo" src="/images/logos/uwaterloo.png" alt="" />University of Waterloo</li>
             <li>Interested in problem solving and learning how things work</li>
             <li>Open to 2027 internships</li>
             <li>
               Experience
               <ul>
-                <li>Currently:</li>
-                <ul>
-                  <li>Technology Team @ <img class="org-logo" src="/images/logos/wqc.png" alt="" /><a href="https://waterlooquantclub.com/">Waterloo Quant Club</a> [Infrastructure/Full Stack]</li>
-                </ul>
-                <li>Previously:</li>
-                <ul>
-                  <li>Software Engineering Intern @ <img class="org-logo" src="/images/logos/roblox.png" alt="" /><span class="reveal" data-img="/images/roblox.jpg" data-caption="station 2">Roblox</span> [<a href="https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games">Physical Networking Infrastructure</a>]</li>
-                  <li>Co-Founded <img class="org-logo" src="/images/logos/tells.png" alt="" /><a href="https://tells.dev/">Tells</a></li>
-                  <li>Software Research Intern @ <img class="org-logo" src="/images/logos/sunnybrook.png" alt="" /><span class="reveal" data-img="/images/sunnybrook.jpg" data-caption="presenting my project">Sunnybrook</span> [<a href="https://ieeexplore.ieee.org/document/9424437">Focused Ultrasound Automation</a>]</li>
-                  <li>Software Developer & <span class="reveal" data-img="/images/cxc.JPG" data-caption="hackathon banner">CxC Hackathon</span> Organizer @ <img class="org-logo" src="/images/logos/uwdsc.png" alt="" /><a href="https://www.uwdatascience.ca/">UW Data Science Club</a></li>
-                  <li><img class="org-logo" src="/images/logos/htn.png" alt="" /><span class="reveal" data-img="/images/htn.png" data-caption="jevis">Hack the North Winner</span> & <img class="org-logo" src="/images/logos/deca.png" alt="" /><span class="reveal" data-img="/images/icdc.jpg" data-caption="pins & medal">ICDC World Finalist</span></li>
-                </ul>
+                <li>
+                  Currently:
+                  <ul>
+                    <li>Technology Team @ <img class="org-logo" src="/images/logos/wqc.png" alt="" /><a href="https://waterlooquantclub.com/">Waterloo Quant Club</a> [Infrastructure/Full Stack]</li>
+                  </ul>
+                </li>
+                <li>
+                  Previously:
+                  <ul>
+                    <li>Software Engineering Intern @ <img class="org-logo" src="/images/logos/roblox.png" alt="" /><span class="reveal" data-img="/images/roblox.jpg" data-alt="Roblox headquarters, a curved glass office building under a blue sky" data-caption="station 2">Roblox</span> [<a href="https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games">Physical Networking Infrastructure</a>]</li>
+                    <li>Co-Founded <img class="org-logo" src="/images/logos/tells.png" alt="" /><a href="https://tells.dev/">Tells</a></li>
+                    <li>Software Research Intern @ <img class="org-logo" src="/images/logos/sunnybrook.png" alt="" /><span class="reveal" data-img="/images/sunnybrook.jpg" data-alt="Ian presenting slides on automated testing to an audience in a lecture room" data-caption="presenting my project">Sunnybrook</span> [<a href="https://ieeexplore.ieee.org/document/9424437">Focused Ultrasound Automation</a>]</li>
+                    <li>Software Developer & <span class="reveal" data-img="/images/cxc.JPG" data-alt="CxC data science hackathon banner hanging from a glass railing in a university atrium" data-caption="hackathon banner">CxC Hackathon</span> Organizer @ <img class="org-logo" src="/images/logos/uwdsc.png" alt="" /><a href="https://www.uwdatascience.ca/">UW Data Science Club</a></li>
+                    <li><img class="org-logo" src="/images/logos/htn.png" alt="" /><span class="reveal" data-img="/images/htn.webp" data-alt="Hack the North closing ceremony screen announcing Jevis as winner of Best AI Agent" data-caption="jevis">Hack the North Winner</span> & <img class="org-logo" src="/images/logos/deca.png" alt="" /><span class="reveal" data-img="/images/icdc.jpg" data-alt="Collection of DECA ICDC trading pins, a competitor badge, and an international finalist medal" data-caption="pins & medal">ICDC World Finalist</span></li>
+                  </ul>
+                </li>
               </ul>
             </li>
             <li>
               Personal Life
               <ul>
-                <li>I have 2 cats named <span class="reveal" data-img="/images/cider.jpg" data-caption="my cat cider">Cider</span> and <span class="reveal" data-img="/images/geline.jpg" data-caption="my cat geline">Geline</span></li>
-                <li>I play dodgeball, hockey, <span class="reveal" data-img="/images/mlb.jpg" data-caption="jays world series game 6">baseball</span>, and a variety of other sports</li>
-                <li>I enjoy <span class="reveal" data-img="/images/bermuda.jpg" data-caption="bermuda">travelling</span>, cooking, 
-                  <span class="reveal" data-img="/images/trumpet.webp" data-caption="my viral (300k+ views) trumpet performance">music</span>, 
-                  <span class="reveal" data-img="/images/puzzle.png" data-caption="enclose horse daily puzzle">puzzles</span>, 
-                  <span class="reveal" data-img="/images/hogsmeade.JPG" data-caption="Canon EOS R10">photography</span>,
-                  <span class="reveal" data-img="/images/balatro.webp" data-caption="balatro gold stake run">video games</span>, and side questing</li>
+                <li>I have 2 cats named <span class="reveal" data-img="/images/cider.jpg" data-alt="Cider, an orange tabby cat, lying on a tile floor next to an avocado toy" data-caption="my cat cider">Cider</span> and <span class="reveal" data-img="/images/geline.jpg" data-alt="Geline, a grey tabby cat, asleep in a fluffy cat bed" data-caption="my cat geline">Geline</span></li>
+                <li>I play dodgeball, hockey, <span class="reveal" data-img="/images/mlb.jpg" data-alt="View over a packed stadium and baseball field during the Blue Jays World Series game 6" data-caption="jays world series game 6">baseball</span>, and a variety of other sports</li>
+                <li>I enjoy <span class="reveal" data-img="/images/bermuda.jpg" data-alt="Turquoise water and a tree-covered rocky shore in Bermuda" data-caption="bermuda">travelling</span>, cooking, 
+                  <span class="reveal" data-img="/images/trumpet.webp" data-alt="Frame from a YouTube video of a trumpet performance, with the caption "yes, this was the quality they submitted in"" data-caption="my viral (300k+ views) trumpet performance">music</span>, 
+                  <span class="reveal" data-img="/images/puzzle.png" data-alt="Completed enclose.horse daily puzzle, a grid where walls fence a horse into a large field" data-caption="enclose horse daily puzzle">puzzles</span>, 
+                  <span class="reveal" data-img="/images/hogsmeade.JPG" data-alt="Snow-roofed stone buildings of Hogsmeade at a theme park, with crowds walking below" data-caption="Canon EOS R10">photography</span>,
+                  <span class="reveal" data-img="/images/balatro.webp" data-alt="Balatro game screen showing a gold stake run with a huge score" data-caption="balatro gold stake run">video games</span>, and side questing</li>
               </ul>
             </li>
           </ul>
@@ -106,7 +119,7 @@
     </main>
 
     <div id="project-modal" class="modal hidden">
-      <div class="modal-content">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
         <div id="modal-body"></div>
       </div>
     </div>

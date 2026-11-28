@@ -6,6 +6,7 @@ interface Project {
   short_desc: string;
   thumbnail: string;
   image?: string;
+  alt?: string;
   video?: string;
   github?: string;
   link?: string;
@@ -48,9 +49,9 @@ function prefetchProject(project: Project) {
 
 function renderHero(project: Project) {
   if (project.video) {
-    return `<video src="${project.video}" poster="${project.image ?? ""}" autoplay muted loop playsinline preload="auto" aria-label="${project.title}"></video>`;
+    return `<video src="${project.video}" poster="${project.image ?? ""}" autoplay muted loop playsinline preload="auto" aria-label="${project.alt ?? project.title}"></video>`;
   }
-  return project.image ? `<img src="${project.image}" alt="${project.title}" />` : "";
+  return project.image ? `<img src="${project.image}" alt="${project.alt ?? project.title}" />` : "";
 }
 
 grid.querySelectorAll(".project-entry").forEach((el, i) => {
@@ -69,15 +70,21 @@ grid.querySelectorAll(".project-entry").forEach((el, i) => {
 });
 
 let currentTiltCleanup: (() => void) | null = null;
+// Element that had focus before the modal opened; focus returns here on close.
+let returnFocus: HTMLElement | null = null;
+
+const FOCUSABLE = 'a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])';
 
 function openModal(project: Project) {
+  returnFocus = document.activeElement as HTMLElement | null;
+
   modalBody.innerHTML = `
     <div class="modal-hero">
       ${renderHero(project)}
     </div>
     <div class="modal-detail">
       <div class="modal-head">
-        <h2>${project.title}</h2>
+        <h2 id="modal-title">${project.title}</h2>
         <button class="modal-close" type="button" aria-label="Close">esc</button>
       </div>
       <p>${project.description}</p>
@@ -132,6 +139,7 @@ function openModal(project: Project) {
   }
 
   modal.classList.remove("hidden");
+  modalBody.querySelector<HTMLElement>(".modal-close")?.focus({ preventScroll: true });
 }
 
 function closeModal() {
@@ -143,6 +151,9 @@ function closeModal() {
   // Hidden modal content isn't removed until the next open; stop the
   // looping video so it doesn't keep decoding in the background.
   modalBody.querySelector("video")?.pause();
+
+  returnFocus?.focus({ preventScroll: true });
+  returnFocus = null;
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     modal.classList.add("hidden");
@@ -162,5 +173,24 @@ modal.addEventListener("click", (e: MouseEvent) => {
 });
 
 document.addEventListener("keydown", (e: KeyboardEvent) => {
-  if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
+  if (modal.classList.contains("hidden") || modal.classList.contains("closing")) return;
+  if (e.key === "Escape") {
+    closeModal();
+    return;
+  }
+  // Keep Tab focus inside the open dialog.
+  if (e.key === "Tab") {
+    const items = Array.from(modal.querySelectorAll<HTMLElement>(FOCUSABLE));
+    if (items.length === 0) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey && (active === first || !modal.contains(active))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (active === last || !modal.contains(active))) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 });
