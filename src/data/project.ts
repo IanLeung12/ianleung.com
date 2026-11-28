@@ -7,5 +7,7 @@ export type Project = {
     tools: string[];
     thumbnail: string;
     image?: string;
+    /** Describes the hero image/video for screen readers. */
+    alt?: string;
     video?: string;
 }
