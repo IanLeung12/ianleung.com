@@ -76,6 +76,12 @@ function draw() {
     }
 }
 
+// Draw once up front while the canvas is still transparent. The loop below
+// skips drawing on the hero, so without this the canvas backing store and
+// draw()'s first run would all land on the first scroll down, right as the
+// boids fade in, and stutter them.
+draw();
+
 // ---------- Scroll fade ----------
 // The reverse of maze.ts: fade in over 50-100vh of scroll as the maze fades
 // out. CSS scroll-driven animation where supported, per-frame JS fallback

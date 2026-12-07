@@ -151,6 +151,7 @@ function fill(walk: number[]) {
         }
         remaining--;
     }
+    wallsDirty = true;
 }
 
 function buildStep() {
@@ -266,19 +267,27 @@ function renderWalls(g: CanvasRenderingContext2D) {
     g.stroke();
 }
 
-// Once the maze is fully built its walls never change, so render them once to
-// an offscreen canvas and blit that each frame instead of re-stroking ~1300
-// cells. Keeping the per-frame cost low leaves the main thread free to
-// re-rasterize the hero when the user scrolls back up to it.
+// Walls only change when fill() carves a finished walk into the maze, which is
+// far rarer than once a frame (most build frames just extend the random
+// walk). So render them to an offscreen canvas, re-render only when fill()
+// marks it dirty, and blit it every frame instead of re-stroking ~1300 cells.
+// The build runs long, so this matters most for the first scroll down,
+// when the maze and the boids are both drawing during the crossfade.
 let wallCache: HTMLCanvasElement | null = null;
+let wallsDirty = true;
 
 function drawWalls() {
-    if (remaining > 0) { renderWalls(ctx); return; }
     if (!wallCache) {
         wallCache = document.createElement("canvas");
         wallCache.width = width;
         wallCache.height = height;
-        renderWalls(wallCache.getContext("2d")!);
+        wallsDirty = true;
+    }
+    if (wallsDirty) {
+        const g = wallCache.getContext("2d")!;
+        g.clearRect(0, 0, width, height);
+        renderWalls(g);
+        wallsDirty = false;
     }
     ctx.drawImage(wallCache, 0, 0);
 }
