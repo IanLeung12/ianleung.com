@@ -7,7 +7,12 @@ import { createFlock, stepFlock } from './flock';
 const canvas = document.getElementById('boids') as HTMLCanvasElement;
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
-const ctx = canvas.getContext('2d')!;
+// Software canvas on purpose. Every pin is a separate fill at its own angle,
+// which defeats Firefox's GPU canvas path cache: on first reveal it spent
+// ~0.5-0.8s re-rasterizing every pin each frame (frame rate fell to ~15fps)
+// before falling back to software by itself. willReadFrequently asks for the
+// CPU canvas from the start, which draws these small paths cheaply.
+const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
 const width = canvas.width;
 const height = canvas.height;
 
@@ -75,12 +80,6 @@ function draw() {
         ctx.fill();
     }
 }
-
-// Draw once up front while the canvas is still transparent. The loop below
-// skips drawing on the hero, so without this the canvas backing store and
-// draw()'s first run would all land on the first scroll down, right as the
-// boids fade in, and stutter them.
-draw();
 
 // ---------- Scroll fade ----------
 // The reverse of maze.ts: fade in over 50-100vh of scroll as the maze fades
