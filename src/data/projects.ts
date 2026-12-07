@@ -12,6 +12,17 @@ export const projects: Project[] = [
         thumbnail: "/videos/jevis.mp4",
         video: "/videos/jevis.mp4",
     },
+        {
+        title: "Fastmc",
+        short_desc: "Deploy Minecraft Servers Fast",
+        description: "CLI that launches and manages modded Minecraft servers on AWS with a single command. Mod sets are swappable profiles, and virtually every server setting can be configured at launch. Sets up everything and returns a joinable IP in minutes.",
+        github: "https://github.com/IanLeung12/fastmc",
+        tools: ["Bash", "AWS EC2", "AWS CLI", "systemd", "Fabric"],
+        alt: "Demo video of a terminal running bin/mc launch to start an EC2 server, then a Minecraft client connecting and exploring the world",
+        thumbnail: "/videos/fastmc-poster.jpg",
+        image: "/videos/fastmc-poster.jpg",
+        video: "/videos/fastmc.mp4",
+    },
     {
         title: "Trust No Ghost",
         short_desc: "3D Maze Exploration Game",
