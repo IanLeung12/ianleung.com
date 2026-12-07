@@ -752,3 +752,125 @@ a {
     transition: none;
   }
 }
+
+/* ----------------------------------
+ * Blog (unlisted, /blog)
+ * ---------------------------------- */
+.blog {
+  width: min(100%, 720px);
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding: var(--space-16) var(--space-6);
+}
+
+.blog .title {
+  margin-bottom: var(--space-2);
+}
+
+.blog-list {
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.blog-list .blog-empty,
+.blog-list .blog-draft,
+.blog-back,
+.blog-post time {
+  color: var(--muted);
+}
+
+.blog-list .blog-draft {
+  font-size: var(--text-sm);
+  margin-left: 0.5em;
+}
+
+.blog-back {
+  display: inline-block;
+  margin-bottom: var(--space-8);
+  font-size: var(--text-sm);
+}
+
+.blog-back:hover {
+  color: var(--fg);
+}
+
+.blog-post header {
+  margin-bottom: var(--space-8);
+}
+
+.blog-post time {
+  font-size: var(--text-sm);
+}
+
+.blog-post h2,
+.blog-post h3 {
+  margin: var(--space-8) 0 var(--space-3);
+}
+
+.blog-post img {
+  max-width: 100%;
+  border-radius: var(--radius);
+}
+
+.blog-post blockquote {
+  margin: var(--space-4) 0;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--border-strong);
+  color: var(--muted);
+}
+
+.blog-post code {
+  font-family: inherit;
+  font-size: 0.9em;
+  background: var(--surface);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+}
+
+.blog-post pre {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+}
+
+.blog-post pre code {
+  background: none;
+  padding: 0;
+}
+
+.blog-post table {
+  border-collapse: collapse;
+}
+
+.blog-post th,
+.blog-post td {
+  border: 1px solid var(--border);
+  padding: var(--space-1) var(--space-3);
+}
+
+.blog-list a,
+.blog-post a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.blog-list a:hover,
+.blog-post a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 600px) {
+  .blog {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+}

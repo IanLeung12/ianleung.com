@@ -19,7 +19,7 @@ export default tseslint.config(
   },
   {
     // Config files run in Node (Vite injects __dirname into its config loader).
-    files: ['**/*.config.{js,ts}'],
+    files: ['**/*.config.{js,ts}', 'scripts/**/*.js'],
     languageOptions: { globals: globals.node },
   },
 );
