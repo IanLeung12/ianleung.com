@@ -13,7 +13,7 @@ export const projects: Project[] = [
         video: "/videos/jevis.mp4",
     },
         {
-        title: "Fastmc",
+        title: "Instantmc",
         short_desc: "Deploy Minecraft Servers Fast",
         description: "CLI that launches and manages modded Minecraft servers on AWS with a single command. Mod sets are swappable profiles, and virtually every server setting can be configured at launch. Sets up everything and returns a joinable IP in minutes.",
         github: "https://github.com/IanLeung12/fastmc",
