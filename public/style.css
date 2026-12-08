@@ -425,7 +425,10 @@ a {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 600px;
+  /* Grow with the viewport, but only as wide as lets the 16:9 hero plus
+     ~15rem of text below it fit in 90vh without scrolling. Never narrower
+     than 600px (width: 100% still caps it on small screens). */
+  max-width: max(600px, min(75vw, 1200px, calc((90vh - 15rem) * 16 / 9)));
   max-height: 90vh;
   background: var(--bg);
   border: 1px solid var(--border-strong);
