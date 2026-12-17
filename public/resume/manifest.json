@@ -5,7 +5,8 @@
     { "id": "general", "label": "General" },
     { "id": "infra", "label": "Infrastructure" },
     { "id": "quant", "label": "Quant" },
-    { "id": "wworks", "label": "Wworks" }
+    { "id": "wworks", "label": "Wworks" },
+    { "id": "temp", "label": "Temp" }
   ],
   "themes": [
     { "id": "blue", "label": "Blue", "swatch": "#26338c" },
